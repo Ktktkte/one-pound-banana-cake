@@ -25,7 +25,8 @@ if (RECIPE.length < 1 || RECIPE.length > 1000) {
 }
 if (RECIPE.trim().length === 0) throw new Error("Recipe must not be only whitespace");
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR || join(scriptDir, "output");
+const outDir = process.env.MAKEFUN_OUTPUT_DIR;
+if (!outDir) throw new Error("MAKEFUN_OUTPUT_DIR is not set");
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), RECIPE, "utf8");
 console.log(`Wrote entry.txt (${RECIPE.length} chars) to ${outDir}`);
